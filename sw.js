@@ -1,10 +1,10 @@
 /* Fagkompis offline support: the page and all pronunciation files are kept on the device.
    The page itself is fetched fresh when there is internet, so updates arrive at once. */
-const CACHE = "fagkompis-v1";
+const CACHE = "fagkompis-v3";
 const CATS = ["aut","dok","ekm","ele","ene","ins","led","maa","pne","reg","sik","tav","teo","ver","vern"];
 const CORE = ["./", "index.html", "manifest.webmanifest",
   "icons/icon-192.png", "icons/icon-512.png", "icons/maskable-512.png", "icons/apple-touch-icon.png",
-  ...CATS.map(c => "audio/" + c + ".mp3")];
+  ...CATS.map(c => "audio/" + c + ".mp3"), ...CATS.map(c => "audio/en-" + c + ".mp3")];
 
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));
